@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}
 .glow{position:absolute;inset:0;height:900px;pointer-events:none;background:radial-gradient(700px 420px at 15% 0%,rgba(99,102,241,.22),transparent 60%),radial-gradient(600px 400px at 90% 20%,rgba(16,185,129,.14),transparent 60%)}
 nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:relative}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:20px}
-.brand img{width:34px;height:34px}.brand b{color:var(--ind)}.brand i{font-style:normal;color:var(--grn)}
+.brand img{width:34px;height:34px}.brand span{white-space:nowrap}.brand b{color:var(--ind)}.brand i{font-style:normal;color:var(--grn)}
 .btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px}
 .pri{background:linear-gradient(135deg,var(--ind),#4f9fd8 60%,var(--grn));color:#fff}
 .ghost{border:1px solid var(--line);color:var(--fg)}
@@ -55,11 +55,11 @@ summary{cursor:pointer;font-weight:600}
 details p{color:var(--mute);margin-top:10px}
 .final{text-align:center;background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(16,185,129,.12));border:1px solid var(--line);border-radius:22px;padding:56px 24px}
 footer{padding:40px 0;color:#6b7590;font-size:13px;text-align:center}
-@media(max-width:600px){nav .ghost{display:none}.sub{font-size:17px}}
+@media(max-width:600px){nav .ghost,nav .pri{display:none}.brand{font-size:18px}.sub{font-size:17px}}
 </style></head>
 <body><div class="glow"></div>
 <div class="wrap">
-<nav><a class="brand" href="#"><img src="mark.svg" alt="">Business<b>BackOffice</b><i>.SI</i></a>
+<nav><a class="brand" href="#"><img src="mark.svg" alt=""><span>Business<b>BackOffice</b><i>.SI</i></span></a>
 <div><a class="btn ghost" href="#pricing">Pricing</a> <a class="btn pri" href="#join">Get early access</a></div></nav>
 
 <header>
