@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back Office Score | Mind My Business AI</title><meta name="description" content="A seven-question back office self-assessment.">
+<link rel="canonical" href="https://mindmybusinessai.com/quiz.html">
+<meta property="og:title" content="Back Office Score | Mind My Business AI">
+<meta property="og:description" content="A seven-question back office self-assessment.">
+<meta property="og:url" content="https://mindmybusinessai.com/quiz.html">
+<meta property="og:image" content="https://mindmybusinessai.com/dashboard.png">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07090f;color:#eef1f7;font:16px/1.6 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:28px 20px 60px}a{color:#a5b4fc}fieldset,article{border:1px solid #30364b;background:#0f131e;border-radius:16px;padding:20px;margin:18px 0}legend{font-weight:700}label{display:block;padding:8px 0}input{accent-color:#818cf8}button,.button{display:inline-block;background:#4338ca;color:white;padding:12px 20px;border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}h1{font-size:clamp(32px,6vw,52px);line-height:1.1}#score{font-size:42px;color:#34d399;font-weight:700}.muted{color:#aab3c8}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #34d399;outline-offset:4px}
+</style></head><body><main><a href="./">← Mind My Business AI</a><h1>What's your Back Office Score?</h1><p class="muted">Answer seven questions to identify where your back office could improve. Your answers stay in this browser unless you choose to share them.</p>
+<noscript><p>JavaScript is needed to display and score the questions. You can still <a href="./">return to the homepage</a>.</p></noscript><form id="quiz" hidden><div id="questions"></div><button type="submit">See my score</button></form>
+<article id="result" hidden tabindex="-1"><h2>Your Back Office Score: <span id="score"></span></h2><p>This is a self-assessment, not an audit or a forecast of savings.</p><h3 id="areas-title">Three areas to prioritize</h3><ol id="leaks"></ol><a class="button" href="#" id="join">Join the founding list by email</a><p class="muted">Opens your email app. Review the message before sending.</p></article></main>
+<script>
+const questions=[
+['Books','Are your financial records current and reconciled?','Define a regular reconciliation and exception-review routine.'],
+['Lead follow-up','Are new inquiries consistently followed up?','Track inquiries in one queue with owners and follow-up dates.'],
+['Customer care','Are customer requests tracked through resolution?','Use a shared request queue and clear completion receipts.'],
+['Vendor coordination','Are vendor tasks assigned and tracked to completion?','Give every vendor task an owner and a due date.'],
+['Reporting','Can you see current operating results without assembling reports manually?','Create a regular report from verified source data.'],
+['Approvals','Are sensitive decisions routed to the right approver?','Document approval boundaries for money, messages and signatures.'],
+['Process documentation','Are recurring workflows documented and independently checked?','Document repeatable steps and add a separate quality check.']
+];
+const options=['Rarely or never','Sometimes','Consistently'];
+const container=document.getElementById('questions');
+questions.forEach(([name,question],i)=>{
+const field=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+question;field.append(legend);
+options.forEach((choice,j)=>{const label=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=j;input.required=true;label.append(input,' '+choice);field.append(label)});container.append(field);
+});
+document.getElementById('quiz').hidden=false;
+document.getElementById('quiz').addEventListener('submit',e=>{
+e.preventDefault();const data=new FormData(e.currentTarget);const values=questions.map((_,i)=>Number(data.get('q'+i)));const score=Math.round(values.reduce((a,b)=>a+b,0)/14*100);document.getElementById('score').textContent=score+' / 100';
+const ranked=questions.map((q,i)=>({q,v:values[i],i})).sort((a,b)=>a.v-b.v||a.i-b.i).slice(0,3);
+const priorities=ranked.filter(x=>x.v!==2);
+const displayed=priorities.length?priorities:ranked;
+const allHigh=values.every(v=>v===2);document.getElementById('areas-title').textContent=allHigh?'Three strengths to maintain':(priorities.length===1?'One area to prioritize':priorities.length===2?'Two areas to prioritize':'Three areas to prioritize');
+const list=document.getElementById('leaks');list.replaceChildren();displayed.forEach(({q,v})=>{const li=document.createElement('li');li.textContent=q[0]+': '+(v===2?'Maintain this strength. ': '')+q[2];list.append(li)});
+document.getElementById('join').href='mailto:grant@livingsmithpro.com?subject='+encodeURIComponent('Mind My Business AI founding list')+'&body='+encodeURIComponent('I would like to join the founding list.\nMy self-assessed Back Office Score: '+score+'/100.\n'+(allHigh?'Strengths to maintain: ':'Priority areas: ')+displayed.map(x=>x.q[0]).join(', '));
+const result=document.getElementById('result');result.hidden=false;result.focus();
+});
+</script></body></html>
