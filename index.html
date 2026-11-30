@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BusinessBackOffice.SI | One chat. Every agent.</title>
+<meta name="description" content="Your whole back office run by AI agents. One chat in front of every agent. You approve only money, messages and signatures.">
+<meta property="og:title" content="BusinessBackOffice.SI | One chat. Every agent.">
+<meta property="og:description" content="Your whole back office run by AI agents. You approve only money, messages and signatures.">
+<meta property="og:image" content="dashboard.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--card:#0f131e;--line:#1d2333;--fg:#eef1f7;--mute:#9aa3b8;--ind:#6366f1;--grn:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.glow{position:absolute;inset:0;height:900px;pointer-events:none;background:radial-gradient(700px 420px at 15% 0%,rgba(99,102,241,.22),transparent 60%),radial-gradient(600px 400px at 90% 20%,rgba(16,185,129,.14),transparent 60%)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:20px}
+.brand img{width:34px;height:34px}.brand b{color:var(--ind)}.brand i{font-style:normal;color:var(--grn)}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px}
+.pri{background:linear-gradient(135deg,var(--ind),#4f9fd8 60%,var(--grn));color:#fff}
+.ghost{border:1px solid var(--line);color:var(--fg)}
+header{position:relative;text-align:center;padding:56px 0 30px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#a5b4fc;border:1px solid #2a3150;border-radius:999px;padding:6px 14px;margin-bottom:22px}
+h1{font-family:'Space Grotesk';font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-1.5px;text-wrap:balance}
+h1 span{background:linear-gradient(90deg,#818cf8,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:640px;margin:20px auto 30px;color:var(--mute);font-size:19px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.shot{margin:46px auto 0;max-width:1060px;border-radius:18px;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%}
+.cap{text-align:center;font-size:12px;color:#6b7590;margin-top:10px}
+section{padding:80px 0}
+h2{font-family:'Space Grotesk';font-size:clamp(28px,4vw,42px);letter-spacing:-.8px;text-align:center;text-wrap:balance}
+.lead{text-align:center;color:var(--mute);max-width:620px;margin:12px auto 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-family:'Space Grotesk';font-size:20px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.num{font-family:'Space Grotesk';font-size:15px;color:var(--grn);font-weight:700;margin-bottom:10px;letter-spacing:1px}
+.three{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.chip{border:1px solid #2a3150;border-radius:999px;padding:8px 16px;font-size:14px;color:#c7cde0;background:#0d1120}
+.price{display:flex;flex-direction:column}
+.price .amt{font-family:'Space Grotesk';font-size:40px;font-weight:700;margin:6px 0 2px}
+.price .amt small{font-size:16px;color:var(--mute);font-weight:500}
+.price .setup{color:var(--mute);font-size:14px;margin-bottom:16px}
+.price ul{list-style:none;margin-bottom:22px;flex:1}
+.price li{padding:6px 0;font-size:15px;color:#cfd5e4}
+.price li:before{content:"✓  ";color:var(--grn)}
+.hot{border-color:#4f46e5;box-shadow:0 0 0 1px #4f46e5,0 20px 60px rgba(79,70,229,.25)}
+.badge{align-self:flex-start;font-size:12px;background:#1e1b4b;color:#c7d2fe;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.found{text-align:center;margin-top:26px;color:#a7f3d0;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);margin-top:10px}
+.final{text-align:center;background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(16,185,129,.12));border:1px solid var(--line);border-radius:22px;padding:56px 24px}
+footer{padding:40px 0;color:#6b7590;font-size:13px;text-align:center}
+@media(max-width:600px){nav .ghost{display:none}.sub{font-size:17px}}
+</style></head>
+<body><div class="glow"></div>
+<div class="wrap">
+<nav><a class="brand" href="#"><img src="mark.svg" alt="">Business<b>BackOffice</b><i>.SI</i></a>
+<div><a class="btn ghost" href="#pricing">Pricing</a> <a class="btn pri" href="#join">Get early access</a></div></nav>
+
+<header>
+<div class="eyebrow">Super Intelligence for your back office</div>
+<h1>One chat. <span>Every agent.</span><br>Your back office, done.</h1>
+<p class="sub">AI agents run your books, leads, customer messages, vendors and follow-ups, around the clock. You talk to one chat. You approve only three things: money, outside messages and signatures.</p>
+<div class="ctas"><a class="btn pri" href="#join">Join the founding list</a><a class="btn ghost" href="#how">See how it works</a></div>
+<div class="shot"><img src="dashboard.png" alt="BusinessBackOffice dashboard: one chat in front of Books, Leads, Customer Care, Ops, Contracts and Reviewer agents"></div>
+<p class="cap">Illustrative dashboard</p>
+</header>
+
+<section>
+<h2>Not a demo. It already runs three real companies.</h2>
+<p class="lead">Built inside our own businesses first. The same system runs a property management company, a national conference and a consulting firm, every day.</p>
+<div class="three"><span class="chip">17-house property management company</span><span class="chip">National co-living conference</span><span class="chip">Real estate consulting firm</span></div>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+<p class="lead">Simple for you. Serious under the hood.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Connect your tools</h3><p>QuickBooks, Gmail, your CRM, calendar, payments and texting. Your agents work where your business already lives.</p></div>
+<div class="card"><div class="num">02</div><h3>Agents do the work</h3><p>Books, leads, customer care, vendors and contracts each get a dedicated agent, across the best AI models: Claude, ChatGPT and Grok.</p></div>
+<div class="card"><div class="num">03</div><h3>A reviewer checks everything</h3><p>Every job ends with a receipt, and a separate reviewer agent verifies it. Nothing is "done" without proof.</p></div>
+<div class="card"><div class="num">04</div><h3>You approve only 3 things</h3><p>Money moves, outside messages and signatures come to you in one tap. Everything else just gets handled.</p></div>
+</div>
+</section>
+
+<section id="pricing">
+<h2>Pricing</h2>
+<p class="lead">Start with one agent or hand over the whole back office.</p>
+<div class="grid">
+<div class="card price"><h3>Starter</h3><div class="amt">$297<small>/mo</small></div><div class="setup">+ $497 one-time setup</div>
+<ul><li>1 agent: Books or Leads</li><li>Approvals inbox</li><li>Weekly owner report</li><li>Receipts on every task</li></ul>
+<a class="btn ghost" href="mailto:grant@livingsmithpro.com?subject=BusinessBackOffice%20founding%20list%20-%20Starter">Join founding list</a></div>
+<div class="card price hot"><span class="badge">Most popular</span><h3>Growth</h3><div class="amt">$997<small>/mo</small></div><div class="setup">+ $1,500 one-time setup</div>
+<ul><li>Books, Leads &amp; Sales, Customer Care</li><li>Independent reviewer agent</li><li>One chat for every agent</li><li>Daily owner report</li></ul>
+<a class="btn pri" href="mailto:grant@livingsmithpro.com?subject=BusinessBackOffice%20founding%20list%20-%20Growth">Join founding list</a></div>
+<div class="card price"><h3>AI COO</h3><div class="amt">$5,000<small>/mo</small></div><div class="setup">Done for you</div>
+<ul><li>Full back office, 6+ agents</li><li>Your SOPs written and enforced</li><li>Monthly AI strategy report</li><li>Priority builds</li></ul>
+<a class="btn ghost" href="mailto:grant@livingsmithpro.com?subject=BusinessBackOffice%20founding%20list%20-%20AI%20COO">Join founding list</a></div>
+</div>
+<p class="found">Founding members: 50% off setup and your price locked for life. First 10 businesses only.</p>
+</section>
+
+<section>
+<h2>Questions</h2>
+<div style="max-width:760px;margin:40px auto 0">
+<details><summary>Is my data safe?</summary><p>Agents connect through official integrations with access you control. Money, outside messages and signatures always need your approval, and every action leaves a receipt.</p></details>
+<details><summary>Which tools does it work with?</summary><p>QuickBooks, Gmail and Google Workspace, Stripe, popular CRMs, calendars and texting platforms. More are added every month.</p></details>
+<details><summary>What do I still have to do?</summary><p>Tap approve on money, outside messages and signatures. That's it. Agents handle the rest and report back in one chat.</p></details>
+<details><summary>How fast can I start?</summary><p>Founding members are onboarded in order. Join the list and we'll send next steps by email.</p></details>
+</div>
+</section>
+
+<section id="join"><div class="final">
+<h2>Get your back office back.</h2>
+<p class="lead" style="margin-bottom:28px">Founding spots are limited to 10 businesses: 50% off setup, price locked for life.</p>
+<a class="btn pri" href="mailto:grant@livingsmithpro.com?subject=BusinessBackOffice%20founding%20list">Join the founding list</a>
+<p style="color:#6b7590;font-size:13px;margin-top:14px">Or email grant@livingsmithpro.com</p>
+</div></section>
+
+<footer>© 2026 BusinessBackOffice.SI · One chat. Every agent.</footer>
+</div></body></html>
